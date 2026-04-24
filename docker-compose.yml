@@ -1,0 +1,20 @@
+services:
+  ncalayer:
+    build: .
+    platform: linux/amd64
+    container_name: ncalayer
+    ports:
+      - "5901:5901"
+    volumes:
+      - ./keys:/home/ncauser/keys:ro
+      - ncalayer_data:/home/ncauser/.ncalayer
+    environment:
+      - DISPLAY=:1
+    networks:
+      - ncalayer_net
+    restart: "no"
+volumes:
+  ncalayer_data:
+networks:
+  ncalayer_net:
+    driver: bridge

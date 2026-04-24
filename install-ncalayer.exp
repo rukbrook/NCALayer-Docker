@@ -1,0 +1,11 @@
+#!/usr/bin/expect -f
+set timeout 180
+
+spawn bash ncalayer.sh --nogui
+
+expect {
+    -re {D/I\].*>} { send "I\r"; exp_continue }
+    -re {"Y":.*>}  { send "Y\r"; exp_continue }
+    -re {>}        { send "\r"; exp_continue }
+    eof
+}
